@@ -66,14 +66,14 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-white to-accent-50 dark:from-gray-950 dark:to-gray-950 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-black flex items-center justify-center p-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         className="w-full max-w-md"
       >
-        <Card className="mb-6">
+        <Card className="mb-6 backdrop-blur-xl bg-black/50 border border-white/10">
           <div className="text-center mb-8">
             <motion.div
               initial={{ scale: 0.5 }}
@@ -81,15 +81,15 @@ const LoginPage = () => {
               transition={{ delay: 0.1 }}
               className="flex items-center justify-center gap-2 mb-4"
             >
-              <span className="text-5xl font-bold bg-gradient-to-r from-black to-gray-950 bg-clip-text text-transparent">
+              <span className="text-5xl font-bold text-white">
                 Focus
               </span>
-              <span className="text-5xl font-bold text-black dark:text-white">Zen</span>
+              <span className="text-5xl font-bold text-blue">Zen</span>
             </motion.div>
-            <p className="text-gray-600 dark:text-gray-400 text-lg font-semibold">
+            <p className="text-gray text-lg font-semibold">
               Welcome Back! 👋
             </p>
-            <p className="text-gray-600 dark:text-gray-400 text-sm mt-1">
+            <p className="text-gray text-sm mt-1">
               Sign in to continue your focus journey
             </p>
           </div>
@@ -98,10 +98,10 @@ const LoginPage = () => {
             <motion.div
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mb-4 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg flex items-start gap-3"
+              className="mb-4 p-4 bg-red-900/20 border border-red-800 rounded-lg flex items-start gap-3"
             >
-              <AlertCircle size={20} className="text-red-500 flex-shrink-0 mt-0.5" />
-              <span className="text-red-600 dark:text-red-400 text-sm">{generalError}</span>
+              <AlertCircle size={20} className="text-red-400 flex-shrink-0 mt-0.5" />
+              <span className="text-red-400 text-sm">{generalError}</span>
             </motion.div>
           )}
 
@@ -172,11 +172,11 @@ const LoginPage = () => {
           </form>
 
           {/* Demo Credentials Helper */}
-          <div className="mb-6 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
-            <p className="text-sm font-semibold text-blue-900 dark:text-blue-400 mb-2">
+          <div className="mb-6 p-4 bg-blue/10 border border-blue/20 rounded-lg">
+            <p className="text-sm font-semibold text-blue mb-2">
               💡 Try Demo Mode:
             </p>
-            <p className="text-xs text-blue-700 dark:text-blue-300 mb-3">
+            <p className="text-xs text-gray mb-3">
               Click below to auto-fill demo credentials (no real account needed)
             </p>
             <Button
@@ -190,10 +190,10 @@ const LoginPage = () => {
             </Button>
           </div>
 
-          <div className="border-t dark:border-gray-700 pt-6">
-            <p className="text-center text-gray-600 dark:text-gray-400">
+          <div className="border-t border-white/10 pt-6">
+            <p className="text-center text-gray">
               Don't have an account?{' '}
-              <Link to="/signup" className="text-black dark:text-gray-700 font-semibold hover:underline">
+              <Link to="/signup" className="text-blue font-semibold hover:underline">
                 Sign up now
               </Link>
             </p>
@@ -204,7 +204,7 @@ const LoginPage = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3 }}
-          className="text-center text-sm text-gray-600 dark:text-gray-400"
+          className="text-center text-sm text-gray"
         >
           🎯 Master your focus. Reclaim your time.
         </motion.p>

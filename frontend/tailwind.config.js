@@ -9,40 +9,10 @@ export default {
     extend: {
       colors: {
         // Premium minimal color palette
-        primary: {
-          50: '#E8E8E8',
-          100: '#D1D1D1',
-          200: '#A1A1AA',  // Soft gray accent
-          300: '#737373',
-          400: '#525252',
-          500: '#404040',
-          600: '#262626',
-          700: '#1A1A1A',
-          800: '#0F0F0F',
-          900: '#000000',  // Pure black background
-        },
-        accent: {
-          50: '#FFFFFF',
-          100: '#F5F5F5',
-          200: '#E8E8E8',
-          300: '#D1D1D1',
-          400: '#A1A1AA',  // Soft gray
-          500: '#808080',
-          600: '#525252',
-          700: '#262626',
-          800: '#0F0F0F',
-          900: '#000000',
-        },
-        neon: {
-          blue: '#3B82F6',    // Subtle neon blue for highlights
-          'blue-light': '#60A5FA',
-          'blue-dark': '#1D4ED8',
-        },
-        neutral: {
-          white: '#FFFFFF',
-          black: '#000000',
-          gray: '#A1A1AA',
-        },
+        black: '#000000',
+        white: '#FFFFFF',
+        gray: '#A1A1AA',
+        blue: '#3B82F6',
       },
       fontFamily: {
         sans: [

@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import useAuthStore from './stores/authStore';
 import { ThemeProvider } from './contexts/ThemeContext';
 import LandingPage from './pages/LandingPage';
+import DesignSystem from './pages/DesignSystem';
 import LoginPage from './pages/LoginPage';
 import SignupPage from './pages/SignupPage';
 import DashboardPage from './pages/DashboardPage';
@@ -68,6 +69,8 @@ function AppContent() {
         />
 
         {/* Redirect to dashboard for authenticated users, landing page for others */}
+        <Route path="/design-system" element={<DesignSystem />} />
+
         <Route
           path="/"
           element={isAuthenticated ? <Navigate to="/dashboard" /> : <LandingPage />}

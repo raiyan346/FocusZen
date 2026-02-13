@@ -14,19 +14,19 @@ const Button = ({
     'font-medium rounded-lg transition-all duration-300 cursor-pointer focus:outline-none relative inline-flex items-center justify-center gap-2';
 
   const variants = {
-    primary: `bg-neutral-white text-primary-900 hover:bg-neutral-white/90 font-semibold shadow-md hover:shadow-lg ${
+    primary: `bg-blue text-white hover:bg-blue/90 font-semibold shadow-lg hover:shadow-[0_0_20px_rgba(59,130,246,0.3)] ${
       glow ? 'btn-glow' : ''
     }`,
-    secondary: 'bg-neutral-gray text-primary-900 hover:bg-neutral-gray/80 font-semibold shadow-md hover:shadow-lg',
-    ghost: 'text-neutral-white hover:bg-white/10',
+    secondary: 'bg-gray text-black hover:bg-gray/80 font-semibold shadow-md hover:shadow-lg',
+    ghost: 'text-white hover:bg-white/10 border border-white/20',
     danger: 'text-red-400 border border-red-400/30 hover:bg-red-400/10',
     // Keep old variant names for backwards compatibility
-    accent: `bg-neon-blue text-neutral-white hover:bg-neon-blue-light font-semibold shadow-glow hover:shadow-glow-md ${
+    accent: `bg-blue text-white hover:bg-blue/90 font-semibold shadow-lg hover:shadow-[0_0_20px_rgba(59,130,246,0.3)] ${
       glow ? 'btn-glow' : ''
     }`,
     outline:
-      'border border-neutral-gray text-neutral-white hover:bg-primary-800 hover:border-neutral-gray/60 transition-all duration-300',
-    success: 'bg-green-600 text-neutral-white hover:bg-green-700 font-semibold shadow-md hover:shadow-lg',
+      'border border-gray text-white hover:bg-white/10 transition-all duration-300',
+    success: 'bg-green-600 text-white hover:bg-green-700 font-semibold shadow-md hover:shadow-lg',
   };
 
   const sizes = {

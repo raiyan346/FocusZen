@@ -78,14 +78,14 @@ const SignupPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-white to-accent-50 dark:from-gray-950 dark:to-gray-950 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-black flex items-center justify-center p-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         className="w-full max-w-md"
       >
-        <Card className="mb-6">
+        <Card className="mb-6 backdrop-blur-xl bg-black/50 border border-white/10">
           <div className="text-center mb-8">
             <motion.div
               initial={{ scale: 0.5 }}
@@ -93,15 +93,15 @@ const SignupPage = () => {
               transition={{ delay: 0.1 }}
               className="flex items-center justify-center gap-2 mb-4"
             >
-              <span className="text-5xl font-bold bg-gradient-to-r from-black to-gray-950 bg-clip-text text-transparent">
+              <span className="text-5xl font-bold text-white">
                 Focus
               </span>
-              <span className="text-5xl font-bold text-black dark:text-white">Zen</span>
+              <span className="text-5xl font-bold text-blue">Zen</span>
             </motion.div>
-            <p className="text-gray-600 dark:text-gray-400 text-lg font-semibold">
+            <p className="text-gray text-lg font-semibold">
               Join the Focus Revolution 🚀
             </p>
-            <p className="text-gray-600 dark:text-gray-400 text-sm mt-1">
+            <p className="text-gray text-sm mt-1">
               Create your account and start your productivity journey
             </p>
           </div>
@@ -110,10 +110,10 @@ const SignupPage = () => {
             <motion.div
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mb-4 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg flex items-start gap-3"
+              className="mb-4 p-4 bg-red-900/20 border border-red-800 rounded-lg flex items-start gap-3"
             >
-              <AlertCircle size={20} className="text-red-500 flex-shrink-0 mt-0.5" />
-              <span className="text-red-600 dark:text-red-400 text-sm">{generalError}</span>
+              <AlertCircle size={20} className="text-red-400 flex-shrink-0 mt-0.5" />
+              <span className="text-red-400 text-sm">{generalError}</span>
             </motion.div>
           )}
 
@@ -249,21 +249,21 @@ const SignupPage = () => {
                 <span className="text-black">✓</span> Pomodoro Timer
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-black">✓</span> Task Management
+                <span className="text-blue">✓</span> Task Management
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-black">✓</span> Distraction Tracking
+                <span className="text-blue">✓</span> Distraction Tracking
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-black">✓</span> Analytics & Reports
+                <span className="text-blue">✓</span> Analytics & Reports
               </li>
             </ul>
           </div>
 
-          <div className="border-t dark:border-gray-700 pt-6">
-            <p className="text-center text-gray-600 dark:text-gray-400">
+          <div className="border-t border-white/10 pt-6">
+            <p className="text-center text-gray">
               Already have an account?{' '}
-              <Link to="/login" className="text-black dark:text-gray-700 font-semibold hover:underline">
+              <Link to="/login" className="text-blue font-semibold hover:underline">
                 Sign in
               </Link>
             </p>
@@ -274,7 +274,7 @@ const SignupPage = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3 }}
-          className="text-center text-sm text-gray-600 dark:text-gray-400"
+          className="text-center text-sm text-gray"
         >
           Free forever • No credit card required
         </motion.p>

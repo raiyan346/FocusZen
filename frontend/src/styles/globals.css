@@ -1,4 +1,45 @@
+/* Preferred system / licensed fonts: drop font files into `public/fonts/` and update names if needed. */
+/* Example @font-face (uncomment and provide files if you have Satoshi/Geist licenses):
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/fonts/Satoshi-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/Geist-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+*/
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Color tokens (matched to your spec) */
+  --bg: #000000; /* pure black */
+  --text: #FFFFFF; /* primary text */
+  --muted: #A1A1AA; /* soft gray */
+  --accent: #3B82F6; /* subtle neon blue */
+
+  /* Spacing scale (8px grid) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+
+  /* Radius */
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* Motion */
+  --duration-fast: 200ms;
+  --duration-medium: 300ms;
+  --duration-slow: 400ms;
+}
 
 @tailwind base;
 @tailwind components;
@@ -15,22 +56,22 @@ html {
 }
 
 body {
-  @apply bg-primary-900 text-neutral-white;
+  @apply bg-black text-white;
   font-smoothing: antialiased;
   -webkit-font-smoothing: antialiased;
 }
 
 /* Premium Glassmorphism - Dark Luxury */
 .glass {
-  @apply backdrop-blur-md bg-black/40 border border-neutral-gray/20;
+  @apply backdrop-blur-md bg-black/40 border border-white/10;
 }
 
 .glass-premium {
-  @apply backdrop-blur-xl bg-black/50 border border-neutral-gray/30 shadow-lg;
+  @apply backdrop-blur-xl bg-black/50 border border-white/20 shadow-lg;
 }
 
 .glass-enhanced {
-  @apply backdrop-blur-xl bg-black/60 border border-neutral-gray/20 shadow-xl;
+  @apply backdrop-blur-xl bg-black/60 border border-white/10 shadow-xl;
 }
 
 .glass-light {
@@ -220,20 +261,20 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-primary-900;
+  @apply bg-black;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-neutral-gray/30 rounded-full transition-colors duration-300 hover:bg-neutral-gray/50;
+  @apply bg-gray/30 rounded-full transition-colors duration-300 hover:bg-gray/50;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-neutral-gray/60;
+  @apply bg-gray/60;
 }
 
 /* Focus styles - Accessible */
 :focus-visible {
-  @apply outline-none ring-2 ring-neon-blue ring-offset-2 ring-offset-primary-900;
+  @apply outline-none ring-2 ring-blue ring-offset-2 ring-offset-black;
 }
 
 button:focus-visible,
@@ -241,32 +282,32 @@ a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  @apply ring-2 ring-neon-blue ring-offset-2 ring-offset-primary-900;
+  @apply ring-2 ring-blue ring-offset-2 ring-offset-black;
 }
 
 /* Selection styling */
 ::selection {
-  @apply bg-neon-blue/20 text-neutral-white;
+  @apply bg-blue/20 text-white;
 }
 
 ::-moz-selection {
-  @apply bg-neon-blue/20 text-neutral-white;
+  @apply bg-blue/20 text-white;
 }
 
 /* Text utilities */
 .text-gradient {
-  @apply bg-gradient-to-r from-neutral-white via-neutral-gray to-neon-blue bg-clip-text text-transparent;
+  @apply bg-gradient-to-r from-white via-gray to-blue bg-clip-text text-transparent;
 }
 
 /* Input placeholder styling */
 input::placeholder,
 textarea::placeholder {
-  @apply text-neutral-gray/50;
+  @apply text-gray/50;
 }
 
 /* Link styling */
 a {
-  @apply text-neon-blue transition-colors duration-300 hover:text-neon-blue-light;
+  @apply text-blue transition-colors duration-300 hover:text-blue/80;
 }
 
 /* Backdrop filter support */
