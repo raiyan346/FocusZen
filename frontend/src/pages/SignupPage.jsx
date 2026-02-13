@@ -78,7 +78,7 @@ const SignupPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary-50 to-accent-50 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-white to-accent-50 dark:from-gray-950 dark:to-gray-950 flex items-center justify-center p-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -93,10 +93,10 @@ const SignupPage = () => {
               transition={{ delay: 0.1 }}
               className="flex items-center justify-center gap-2 mb-4"
             >
-              <span className="text-5xl font-bold bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent">
+              <span className="text-5xl font-bold bg-gradient-to-r from-black to-gray-950 bg-clip-text text-transparent">
                 Focus
               </span>
-              <span className="text-5xl font-bold text-gray-900 dark:text-white">Zen</span>
+              <span className="text-5xl font-bold text-black dark:text-white">Zen</span>
             </motion.div>
             <p className="text-gray-600 dark:text-gray-400 text-lg font-semibold">
               Join the Focus Revolution 🚀
@@ -158,10 +158,10 @@ const SignupPage = () => {
                     if (errors.password) setErrors({ ...errors, password: '' });
                   }}
                   disabled={isLoading}
-                  className={`w-full px-4 py-2 rounded-lg border-2 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 transition-all duration-300 focus:outline-none pr-10 ${
+                  className={`w-full px-4 py-2 rounded-lg border-2 bg-white dark:bg-gray-950 text-black dark:text-white placeholder-gray-500 dark:placeholder-gray-400 transition-all duration-300 focus:outline-none pr-10 ${
                     errors.password
                       ? 'border-red-500 focus:border-red-600'
-                      : 'border-gray-300 dark:border-gray-700 focus:border-primary-500'
+                      : 'border-gray-300 dark:border-gray-700 focus:border-black'
                   }`}
                   whileFocus={{ scale: 1.02 }}
                 />
@@ -196,10 +196,10 @@ const SignupPage = () => {
                       setErrors({ ...errors, confirmPassword: '' });
                   }}
                   disabled={isLoading}
-                  className={`w-full px-4 py-2 rounded-lg border-2 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 transition-all duration-300 focus:outline-none pr-10 ${
+                  className={`w-full px-4 py-2 rounded-lg border-2 bg-white dark:bg-gray-950 text-black dark:text-white placeholder-gray-500 dark:placeholder-gray-400 transition-all duration-300 focus:outline-none pr-10 ${
                     errors.confirmPassword
                       ? 'border-red-500 focus:border-red-600'
-                      : 'border-gray-300 dark:border-gray-700 focus:border-primary-500'
+                      : 'border-gray-300 dark:border-gray-700 focus:border-black'
                   }`}
                   whileFocus={{ scale: 1.02 }}
                 />
@@ -240,22 +240,22 @@ const SignupPage = () => {
           </form>
 
           {/* Features Highlight */}
-          <div className="mb-6 p-4 bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-lg">
-            <p className="text-sm font-semibold text-gray-900 dark:text-white mb-3">
+          <div className="mb-6 p-4 bg-gray-50 dark:bg-gray-950/50 border border-gray-200 dark:border-gray-700 rounded-lg">
+            <p className="text-sm font-semibold text-black dark:text-white mb-3">
               What You Get:
             </p>
             <ul className="space-y-2 text-xs text-gray-600 dark:text-gray-400">
               <li className="flex items-center gap-2">
-                <span className="text-primary-600">✓</span> Pomodoro Timer
+                <span className="text-black">✓</span> Pomodoro Timer
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-primary-600">✓</span> Task Management
+                <span className="text-black">✓</span> Task Management
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-primary-600">✓</span> Distraction Tracking
+                <span className="text-black">✓</span> Distraction Tracking
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-primary-600">✓</span> Analytics & Reports
+                <span className="text-black">✓</span> Analytics & Reports
               </li>
             </ul>
           </div>
@@ -263,7 +263,7 @@ const SignupPage = () => {
           <div className="border-t dark:border-gray-700 pt-6">
             <p className="text-center text-gray-600 dark:text-gray-400">
               Already have an account?{' '}
-              <Link to="/login" className="text-primary-600 dark:text-primary-400 font-semibold hover:underline">
+              <Link to="/login" className="text-black dark:text-gray-700 font-semibold hover:underline">
                 Sign in
               </Link>
             </p>

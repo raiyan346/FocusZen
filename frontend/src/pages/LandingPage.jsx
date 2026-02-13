@@ -45,7 +45,7 @@ const LandingPage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary-50 to-accent-50 dark:from-gray-900 dark:to-gray-800">
+    <div className="min-h-screen bg-gradient-to-br from-white to-accent-50 dark:from-gray-950 dark:to-gray-950">
       {/* Navbar */}
       <nav className="flex items-center justify-between px-6 py-4">
         <motion.div
@@ -53,10 +53,10 @@ const LandingPage = () => {
           animate={{ opacity: 1, x: 0 }}
           className="flex items-center gap-2"
         >
-          <span className="text-2xl font-bold bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent">
+          <span className="text-2xl font-bold bg-gradient-to-r from-black to-gray-950 bg-clip-text text-transparent">
             Focus
           </span>
-          <span className="text-2xl font-bold text-gray-900 dark:text-white">Zen</span>
+          <span className="text-2xl font-bold text-black dark:text-white">Zen</span>
         </motion.div>
 
         <div className="flex gap-3">
@@ -80,9 +80,9 @@ const LandingPage = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <h1 className="text-5xl md:text-7xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
+          <h1 className="text-5xl md:text-7xl font-bold text-black dark:text-white mb-6 leading-tight">
             Reclaim Your
-            <span className="bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-black to-gray-950 bg-clip-text text-transparent">
               {' '}
               Focus
             </span>
@@ -112,7 +112,7 @@ const LandingPage = () => {
           transition={{ delay: 0.2, duration: 0.6 }}
           className="mt-16 rounded-2xl overflow-hidden shadow-2xl"
         >
-          <div className="aspect-video bg-gradient-to-br from-primary-100 to-accent-100 dark:from-gray-800 dark:to-gray-700 flex items-center justify-center">
+          <div className="aspect-video bg-gradient-to-br from-gray-200 to-accent-100 dark:from-gray-800 dark:to-gray-700 flex items-center justify-center">
             <div className="text-6xl">🎯</div>
           </div>
         </motion.div>
@@ -123,7 +123,7 @@ const LandingPage = () => {
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          className="text-4xl font-bold text-center text-gray-900 dark:text-white mb-16"
+          className="text-4xl font-bold text-center text-black dark:text-white mb-16"
         >
           Powerful Features
         </motion.h2>
@@ -139,8 +139,8 @@ const LandingPage = () => {
                 transition={{ delay: index * 0.1 }}
                 className="backdrop-blur-md bg-white/10 dark:bg-black/20 border border-white/20 dark:border-white/10 rounded-2xl p-8 hover:shadow-lg transition-all"
               >
-                <Icon className="w-12 h-12 text-primary-600 mb-4" />
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
+                <Icon className="w-12 h-12 text-black mb-4" />
+                <h3 className="text-xl font-bold text-black dark:text-white mb-2">
                   {feature.title}
                 </h3>
                 <p className="text-gray-600 dark:text-gray-400">{feature.description}</p>
@@ -155,7 +155,7 @@ const LandingPage = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          className="backdrop-blur-md bg-gradient-to-r from-primary-500 to-accent-500 rounded-2xl p-12 text-white"
+          className="backdrop-blur-md bg-gradient-to-r from-black to-gray-700 rounded-2xl p-12 text-white"
         >
           <h2 className="text-4xl font-bold mb-4">Ready to Level Up Your Productivity?</h2>
           <p className="text-lg opacity-90 mb-8">

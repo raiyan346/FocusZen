@@ -54,7 +54,7 @@ const Toast = ({ toast, onRemove }) => {
       className={`${colors[toast.type]} border rounded-lg p-4 flex items-center gap-3 mb-3 shadow-lg`}
     >
       {icons[toast.type]}
-      <p className="text-gray-900 dark:text-white flex-1">{toast.message}</p>
+      <p className="text-black dark:text-white flex-1">{toast.message}</p>
       <button
         onClick={() => onRemove(toast.id)}
         className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"

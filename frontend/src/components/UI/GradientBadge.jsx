@@ -10,12 +10,14 @@ const GradientBadge = ({
   ...props
 }) => {
   const variants = {
-    primary: 'bg-gradient-to-r from-primary-500 to-primary-600 text-white',
-    accent: 'bg-gradient-to-r from-accent-500 to-accent-600 text-white',
-    emerald: 'bg-gradient-to-r from-emerald-500 to-emerald-600 text-white',
-    rose: 'bg-gradient-to-r from-rose-500 to-rose-600 text-white',
-    amber: 'bg-gradient-to-r from-amber-500 to-amber-600 text-white',
-    outline: 'bg-transparent border-2 border-primary-500 text-primary-600 dark:text-primary-400',
+    primary: 'glass-premium border border-neutral-gray/30 text-neutral-white',
+    accent: 'glass border border-neutral-gray/20 text-neutral-gray',
+    outline: 'bg-transparent border border-neutral-white text-neutral-white',
+    neon: 'glass-premium border border-neon-blue/50 text-neon-blue-light shadow-glow',
+    // Legacy variants for backwards compatibility
+    emerald: 'glass-premium border border-neutral-gray/30 text-neutral-white',
+    rose: 'glass-premium border border-neutral-gray/30 text-neutral-white',
+    amber: 'glass-premium border border-neutral-gray/30 text-neutral-white',
   };
 
   const sizes = {
@@ -33,10 +35,10 @@ const GradientBadge = ({
         inline-flex items-center gap-2 rounded-full font-semibold
         transition-all duration-300
         ${variants[variant]} ${sizes[size]}
-        ${animated ? 'animate-pulse' : ''}
+        ${animated ? 'animate-glow-pulse' : ''}
         ${className}
       `}
-      whileHover={{ scale: 1.05 }}
+      whileHover={{ scale: 1.03 }}
       whileTap={{ scale: 0.95 }}
       {...props}
     >

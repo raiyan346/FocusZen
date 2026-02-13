@@ -63,7 +63,7 @@ const FocusPage = ({ isDark, toggleDarkMode }) => {
           animate={{ opacity: 1, y: 0 }}
           className="mb-8 text-center"
         >
-          <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-2">
+          <h1 className="text-4xl font-bold text-black dark:text-white mb-2">
             Focus Mode ⚡
           </h1>
           <p className="text-gray-600 dark:text-gray-400">
@@ -84,10 +84,10 @@ const FocusPage = ({ isDark, toggleDarkMode }) => {
               >
                 <Card className="text-center h-full">
                   <div className="text-6xl mb-4">⏱️</div>
-                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+                  <h3 className="text-2xl font-bold text-black dark:text-white mb-2">
                     Deep Focus
                   </h3>
-                  <p className="text-4xl font-bold text-primary-600 dark:text-primary-400 mb-2">
+                  <p className="text-4xl font-bold text-black dark:text-gray-700 mb-2">
                     25 min
                   </p>
                   <p className="text-gray-600 dark:text-gray-400 mb-4">
@@ -108,10 +108,10 @@ const FocusPage = ({ isDark, toggleDarkMode }) => {
               >
                 <Card className="text-center h-full">
                   <div className="text-6xl mb-4">⚡</div>
-                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+                  <h3 className="text-2xl font-bold text-black dark:text-white mb-2">
                     Micro Focus
                   </h3>
-                  <p className="text-4xl font-bold text-accent-600 dark:text-accent-400 mb-2">
+                  <p className="text-4xl font-bold text-gray-800 dark:text-gray-600 mb-2">
                     2 min
                   </p>
                   <p className="text-gray-600 dark:text-gray-400 mb-4">
@@ -125,8 +125,8 @@ const FocusPage = ({ isDark, toggleDarkMode }) => {
             </div>
 
             {/* Tips */}
-            <Card className="border-l-4 border-primary-500">
-              <h3 className="font-bold text-gray-900 dark:text-white mb-2">💡 Pro Tips</h3>
+            <Card className="border-l-4 border-black">
+              <h3 className="font-bold text-black dark:text-white mb-2">💡 Pro Tips</h3>
               <ul className="space-y-2 text-gray-600 dark:text-gray-400 text-sm">
                 <li>✓ Put your phone in another room</li>
                 <li>✓ Close unnecessary browser tabs</li>
@@ -198,7 +198,7 @@ const FocusPage = ({ isDark, toggleDarkMode }) => {
             </div>
 
             {hasDistraction && (
-              <div className="space-y-3 p-4 bg-gray-100 dark:bg-gray-800 rounded-lg">
+              <div className="space-y-3 p-4 bg-gray-100 dark:bg-gray-950 rounded-lg">
                 <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
                   What distracted you?
                 </p>
@@ -209,7 +209,7 @@ const FocusPage = ({ isDark, toggleDarkMode }) => {
                       onClick={() => setDistractionType(option.value)}
                       className={`px-3 py-2 rounded text-sm font-medium transition-all ${
                         distractionType === option.value
-                          ? 'bg-primary-600 text-white'
+                          ? 'bg-black text-white'
                           : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300'
                       }`}
                     >
@@ -224,7 +224,7 @@ const FocusPage = ({ isDark, toggleDarkMode }) => {
               placeholder="Add notes about your session (optional)"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full p-3 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
+              className="w-full p-3 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-950 dark:text-white"
               rows="3"
             />
 

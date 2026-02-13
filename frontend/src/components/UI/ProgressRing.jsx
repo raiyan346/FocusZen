@@ -5,10 +5,15 @@ const ProgressRing = ({ progress, size = 120, color = 'primary', children }) => 
   const offset = circumference - (progress / 100) * circumference;
 
   const colors = {
-    primary: '#0ea5e9',
-    accent: '#a855f7',
-    green: '#10b981',
-    red: '#ef4444',
+    primary: '#3B82F6',      // Neon blue
+    accent: '#A1A1AA',       // Soft gray
+    danger: '#ef4444',       // Subtle red
+  };
+
+  const glow = {
+    primary: 'rgba(59, 130, 246, 0.4)',
+    accent: 'rgba(161, 161, 170, 0.3)',
+    danger: 'rgba(239, 68, 68, 0.3)',
   };
 
   return (
@@ -21,7 +26,7 @@ const ProgressRing = ({ progress, size = 120, color = 'primary', children }) => 
           fill="none"
           stroke="currentColor"
           strokeWidth="6"
-          className="text-gray-200 dark:text-gray-700"
+          className="text-primary-700"
         />
         <motion.circle
           cx={size / 2}
@@ -34,7 +39,8 @@ const ProgressRing = ({ progress, size = 120, color = 'primary', children }) => 
           strokeDashoffset={circumference}
           strokeLinecap="round"
           animate={{ strokeDashoffset: offset }}
-          transition={{ duration: 0.5, ease: 'easeInOut' }}
+          transition={{ duration: 0.8, ease: 'easeInOut' }}
+          filter={`drop-shadow(0 0 8px ${glow[color]})`}
         />
       </svg>
       <div className="flex items-center justify-center">{children}</div>

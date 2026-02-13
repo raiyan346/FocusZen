@@ -66,7 +66,7 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary-50 to-accent-50 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-white to-accent-50 dark:from-gray-950 dark:to-gray-950 flex items-center justify-center p-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -81,10 +81,10 @@ const LoginPage = () => {
               transition={{ delay: 0.1 }}
               className="flex items-center justify-center gap-2 mb-4"
             >
-              <span className="text-5xl font-bold bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent">
+              <span className="text-5xl font-bold bg-gradient-to-r from-black to-gray-950 bg-clip-text text-transparent">
                 Focus
               </span>
-              <span className="text-5xl font-bold text-gray-900 dark:text-white">Zen</span>
+              <span className="text-5xl font-bold text-black dark:text-white">Zen</span>
             </motion.div>
             <p className="text-gray-600 dark:text-gray-400 text-lg font-semibold">
               Welcome Back! 👋
@@ -133,10 +133,10 @@ const LoginPage = () => {
                     if (errors.password) setErrors({ ...errors, password: '' });
                   }}
                   disabled={isLoading}
-                  className={`w-full px-4 py-2 rounded-lg border-2 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 transition-all duration-300 focus:outline-none pr-10 ${
+                  className={`w-full px-4 py-2 rounded-lg border-2 bg-white dark:bg-gray-950 text-black dark:text-white placeholder-gray-500 dark:placeholder-gray-400 transition-all duration-300 focus:outline-none pr-10 ${
                     errors.password
                       ? 'border-red-500 focus:border-red-600'
-                      : 'border-gray-300 dark:border-gray-700 focus:border-primary-500'
+                      : 'border-gray-300 dark:border-gray-700 focus:border-black'
                   }`}
                   whileFocus={{ scale: 1.02 }}
                 />
@@ -193,7 +193,7 @@ const LoginPage = () => {
           <div className="border-t dark:border-gray-700 pt-6">
             <p className="text-center text-gray-600 dark:text-gray-400">
               Don't have an account?{' '}
-              <Link to="/signup" className="text-primary-600 dark:text-primary-400 font-semibold hover:underline">
+              <Link to="/signup" className="text-black dark:text-gray-700 font-semibold hover:underline">
                 Sign up now
               </Link>
             </p>

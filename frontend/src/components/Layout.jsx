@@ -26,7 +26,7 @@ const Layout = ({ children, isDark, toggleDarkMode }) => {
   };
 
   return (
-    <div className="flex h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="flex h-screen bg-white dark:bg-gray-950">
       {/* Sidebar */}
       <AnimatePresence>
         {sidebarOpen && (
@@ -34,14 +34,14 @@ const Layout = ({ children, isDark, toggleDarkMode }) => {
             initial={{ x: -300 }}
             animate={{ x: 0 }}
             exit={{ x: -300 }}
-            className="fixed left-0 top-0 h-screen w-64 glass dark:glass-light z-40 md:hidden"
+            className="fixed left-0 top-0 h-screen w-64 glass z-40 md:hidden"
           >
             <div className="p-6">
               <div className="flex items-center gap-2 mb-8">
-                <span className="text-2xl font-bold bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent">
+                <span className="text-2xl font-bold bg-gradient-to-r from-black to-gray-950 bg-clip-text text-transparent">
                   Focus
                 </span>
-                <span className="text-2xl font-bold text-gray-900 dark:text-white">Zen</span>
+                <span className="text-2xl font-bold text-black dark:text-white">Zen</span>
               </div>
 
               <nav className="space-y-2">
@@ -52,7 +52,7 @@ const Layout = ({ children, isDark, toggleDarkMode }) => {
                     onClick={() => setSidebarOpen(false)}
                     className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all ${
                       isActive(item.href)
-                        ? 'bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400'
+                        ? 'bg-gray-200 dark:bg-black/30 text-black dark:text-white'
                         : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800'
                     }`}
                   >
@@ -62,7 +62,7 @@ const Layout = ({ children, isDark, toggleDarkMode }) => {
                 ))}
               </nav>
 
-              <div className="absolute bottom-6 left-6 right-6 border-t dark:border-gray-700 pt-4">
+              <div className="absolute bottom-6 left-6 right-6 border-t border-gray-300 dark:border-gray-800 pt-4">
                 <button
                   onClick={handleLogout}
                   className="w-full flex items-center gap-2 px-4 py-2 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg"
@@ -77,13 +77,13 @@ const Layout = ({ children, isDark, toggleDarkMode }) => {
       </AnimatePresence>
 
       {/* Desktop Sidebar */}
-      <div className="hidden md:flex w-64 glass dark:glass-light flex-col">
+      <div className="hidden md:flex w-64 glass flex-col">
         <div className="p-6">
           <Link to="/dashboard" className="flex items-center gap-2 mb-8">
-            <span className="text-2xl font-bold bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent">
+            <span className="text-2xl font-bold bg-gradient-to-r from-black to-gray-950 bg-clip-text text-transparent">
               Focus
             </span>
-            <span className="text-2xl font-bold text-gray-900 dark:text-white">Zen</span>
+            <span className="text-2xl font-bold text-black dark:text-white">Zen</span>
           </Link>
 
           <nav className="space-y-2 flex-1">
@@ -93,7 +93,7 @@ const Layout = ({ children, isDark, toggleDarkMode }) => {
                 to={item.href}
                 className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all ${
                   isActive(item.href)
-                    ? 'bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400'
+                    ? 'bg-gray-200 dark:bg-black/30 text-black dark:text-white'
                     : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800'
                 }`}
               >
@@ -103,7 +103,7 @@ const Layout = ({ children, isDark, toggleDarkMode }) => {
             ))}
           </nav>
 
-          <div className="border-t dark:border-gray-700 pt-4">
+          <div className="border-t border-gray-300 dark:border-gray-800 pt-4">
             <button
               onClick={handleLogout}
               className="w-full flex items-center gap-2 px-4 py-2 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg"
@@ -118,7 +118,7 @@ const Layout = ({ children, isDark, toggleDarkMode }) => {
       {/* Main Content */}
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Top Bar */}
-        <div className="h-16 glass dark:glass-light border-b dark:border-gray-700 px-6 flex items-center justify-between">
+        <div className="h-16 glass border-b border-gray-200 dark:border-gray-800 px-6 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
@@ -126,7 +126,7 @@ const Layout = ({ children, isDark, toggleDarkMode }) => {
             >
               {sidebarOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
-            <h1 className="text-xl font-bold text-gray-900 dark:text-white">
+            <h1 className="text-xl font-bold text-black dark:text-white">
               {user?.username || 'Welcome'}
             </h1>
           </div>

@@ -25,7 +25,6 @@ const PomodoroTimer = ({ onSessionComplete, micro = false }) => {
         focusType: micro ? 'micro' : 'full',
         completed: true,
       });
-      // Play sound (optional)
       playNotificationSound();
     }
 
@@ -33,7 +32,6 @@ const PomodoroTimer = ({ onSessionComplete, micro = false }) => {
   }, [isActive, seconds, initialMinutes, micro, onSessionComplete]);
 
   const playNotificationSound = () => {
-    // Create a simple beep sound
     const context = new (window.AudioContext || window.webkitAudioContext)();
     const osc = context.createOscillator();
     const gain = context.createGain();
@@ -61,7 +59,6 @@ const PomodoroTimer = ({ onSessionComplete, micro = false }) => {
         animate={{ scale: 1, opacity: 1 }}
         className="relative w-64 h-64 flex items-center justify-center"
       >
-        {/* Circular progress */}
         <svg className="absolute w-full h-full -rotate-90" viewBox="0 0 200 200">
           <circle
             cx="100"
@@ -70,7 +67,7 @@ const PomodoroTimer = ({ onSessionComplete, micro = false }) => {
             fill="none"
             stroke="currentColor"
             strokeWidth="4"
-            className="text-gray-300 dark:text-gray-700"
+            className="text-primary-700"
           />
           <motion.circle
             cx="100"
@@ -79,56 +76,55 @@ const PomodoroTimer = ({ onSessionComplete, micro = false }) => {
             fill="none"
             stroke="currentColor"
             strokeWidth="4"
-            className="text-primary-500"
+            className="text-neon-blue"
             strokeDasharray={`${2 * Math.PI * 90}`}
             strokeDashoffset={`${2 * Math.PI * 90 * (1 - progress / 100)}`}
             animate={{
               strokeDashoffset: `${2 * Math.PI * 90 * (1 - progress / 100)}`,
             }}
             transition={{ duration: 0.5 }}
+            filter="drop-shadow(0 0 10px rgba(59, 130, 246, 0.4))"
           />
         </svg>
 
-        {/* Time Display */}
         <div className="text-center">
           <motion.div
             key={seconds}
             initial={{ scale: 1.2, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="text-6xl font-bold text-gray-900 dark:text-white"
+            className="text-6xl font-bold text-neutral-white tracking-tighter"
           >
             {formatTime(seconds)}
           </motion.div>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
+          <p className="text-sm text-neutral-gray mt-2 font-medium">
             {micro ? 'Micro Focus' : 'Deep Focus'}
           </p>
         </div>
       </motion.div>
 
-      {/* Controls */}
       <div className="flex gap-4">
         <Button
           onClick={() => setIsActive(!isActive)}
-          variant="primary"
+          variant="accent"
           size="lg"
+          glow={true}
           className="flex items-center gap-2"
         >
           {isActive ? <Pause size={20} /> : <Play size={20} />}
           {isActive ? 'Pause' : 'Start'}
         </Button>
-        <Button onClick={handleReset} variant="secondary" size="lg">
+        <Button onClick={handleReset} variant="outline" size="lg">
           <RotateCcw size={20} />
         </Button>
       </div>
 
-      {/* Session Counter */}
       <div className="text-center">
-        <p className="text-sm text-gray-600 dark:text-gray-400">Sessions Completed</p>
+        <p className="text-sm text-neutral-gray/70 font-medium">Sessions Completed</p>
         <motion.p
           key={sessionsCompleted}
           initial={{ scale: 1.5 }}
           animate={{ scale: 1 }}
-          className="text-3xl font-bold text-primary-600"
+          className="text-3xl font-bold text-neutral-white mt-2"
         >
           {sessionsCompleted}
         </motion.p>

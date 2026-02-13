@@ -63,7 +63,7 @@ const AnalyticsPage = ({ isDark, toggleDarkMode }) => {
 
     return (
       <Card>
-        <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
+        <h3 className="text-xl font-bold text-black dark:text-white mb-4">
           Distraction Breakdown
         </h3>
         <ResponsiveContainer width="100%" height={300}>
@@ -98,7 +98,7 @@ const AnalyticsPage = ({ isDark, toggleDarkMode }) => {
           animate={{ opacity: 1, y: 0 }}
           className="mb-8"
         >
-          <h1 className="text-4xl font-bold text-gray-900 dark:text-white">
+          <h1 className="text-4xl font-bold text-black dark:text-white">
             Analytics Dashboard 📊
           </h1>
           <p className="text-gray-600 dark:text-gray-400 mt-2">
@@ -136,7 +136,7 @@ const AnalyticsPage = ({ isDark, toggleDarkMode }) => {
 
             {/* Weekly Focus Time Chart */}
             <Card className="mb-8">
-              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
+              <h3 className="text-xl font-bold text-black dark:text-white mb-4">
                 Weekly Focus Time
               </h3>
               <ResponsiveContainer width="100%" height={300}>
@@ -167,7 +167,7 @@ const AnalyticsPage = ({ isDark, toggleDarkMode }) => {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
               {/* XP Progress */}
               <Card>
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
+                <h3 className="text-xl font-bold text-black dark:text-white mb-4">
                   Weekly XP Earned
                 </h3>
                 <ResponsiveContainer width="100%" height={300}>
@@ -193,13 +193,13 @@ const AnalyticsPage = ({ isDark, toggleDarkMode }) => {
             {/* Detailed Stats */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <Card>
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
+                <h3 className="text-xl font-bold text-black dark:text-white mb-4">
                   Focus Statistics
                 </h3>
                 <div className="space-y-4">
                   <div className="flex justify-between items-center pb-4 border-b dark:border-gray-700">
                     <span className="text-gray-600 dark:text-gray-400">Total Sessions</span>
-                    <span className="text-2xl font-bold text-primary-600">
+                    <span className="text-2xl font-bold text-black">
                       {distractionStats?.totalSessions}
                     </span>
                   </div>
@@ -220,7 +220,7 @@ const AnalyticsPage = ({ isDark, toggleDarkMode }) => {
               </Card>
 
               <Card>
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
+                <h3 className="text-xl font-bold text-black dark:text-white mb-4">
                   Main Distractions
                 </h3>
                 <div className="space-y-3">

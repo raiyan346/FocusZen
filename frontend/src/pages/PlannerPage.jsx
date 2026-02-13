@@ -107,7 +107,7 @@ const PlannerPage = ({ isDark, toggleDarkMode }) => {
         >
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6">
             <div className="flex-1">
-              <h1 className="text-4xl font-bold text-gray-900 dark:text-white">
+              <h1 className="text-4xl font-bold text-black dark:text-white">
                 Today's Planner 📝
               </h1>
               <p className="text-gray-600 dark:text-gray-400 mt-2">
@@ -130,7 +130,7 @@ const PlannerPage = ({ isDark, toggleDarkMode }) => {
             <div className="flex items-center justify-between mb-3">
               <div>
                 <p className="text-sm text-gray-600 dark:text-gray-400">Today's Progress</p>
-                <p className="text-2xl font-bold text-gray-900 dark:text-white">
+                <p className="text-2xl font-bold text-black dark:text-white">
                   {completedCount}/{totalCount} Tasks
                 </p>
               </div>
@@ -139,7 +139,7 @@ const PlannerPage = ({ isDark, toggleDarkMode }) => {
                   key={progress}
                   initial={{ scale: 1.2 }}
                   animate={{ scale: 1 }}
-                  className="text-4xl font-bold text-primary-600"
+                  className="text-4xl font-bold text-black"
                 >
                   {progress}%
                 </motion.p>
@@ -149,7 +149,7 @@ const PlannerPage = ({ isDark, toggleDarkMode }) => {
             {/* Progress Bar */}
             <div className="w-full h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
               <motion.div
-                className="h-full bg-gradient-to-r from-primary-500 to-accent-500"
+                className="h-full bg-gradient-to-r from-black to-gray-700"
                 initial={{ width: 0 }}
                 animate={{ width: `${progress}%` }}
                 transition={{ duration: 0.8 }}
@@ -164,7 +164,7 @@ const PlannerPage = ({ isDark, toggleDarkMode }) => {
           </div>
         ) : todaysTasks.length === 0 ? (
           <Card className="text-center py-12">
-            <p className="text-2xl font-semibold text-gray-900 dark:text-white mb-2">
+            <p className="text-2xl font-semibold text-black dark:text-white mb-2">
               No tasks yet
             </p>
             <p className="text-gray-600 dark:text-gray-400 mb-4">
@@ -184,7 +184,7 @@ const PlannerPage = ({ isDark, toggleDarkMode }) => {
             {Object.entries(categorizedTasks).map(([categoryName, tasks]) =>
               tasks.length > 0 ? (
                 <div key={categoryName}>
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-3 capitalize">
+                  <h3 className="text-lg font-bold text-black dark:text-white mb-3 capitalize">
                     {categoryName === 'work' && '💼'} {categoryName === 'study' && '📚'}{' '}
                     {categoryName === 'personal' && '🎯'} {categoryName === 'health' && '💪'}{' '}
                     {categoryName}
@@ -229,7 +229,7 @@ const PlannerPage = ({ isDark, toggleDarkMode }) => {
                 placeholder="Add more details..."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full px-3 py-1.5 text-sm rounded-lg border-2 border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:border-primary-500 transition-colors resize-none"
+                className="w-full px-3 py-1.5 text-sm rounded-lg border-2 border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-950 text-black dark:text-white focus:outline-none focus:border-black transition-colors resize-none"
                 rows="2"
               />
             </div>
@@ -242,7 +242,7 @@ const PlannerPage = ({ isDark, toggleDarkMode }) => {
                 <select
                   value={priority}
                   onChange={(e) => setPriority(Number(e.target.value))}
-                  className="w-full px-2 py-1.5 text-xs rounded-lg border-2 border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:border-primary-500 cursor-pointer transition-colors"
+                  className="w-full px-2 py-1.5 text-xs rounded-lg border-2 border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-950 text-black dark:text-white focus:outline-none focus:border-black cursor-pointer transition-colors"
                 >
                   <option value={1}>🔴 High</option>
                   <option value={2}>🟡 Medium</option>
@@ -257,7 +257,7 @@ const PlannerPage = ({ isDark, toggleDarkMode }) => {
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full px-2 py-1.5 text-xs rounded-lg border-2 border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:border-primary-500 cursor-pointer transition-colors"
+                  className="w-full px-2 py-1.5 text-xs rounded-lg border-2 border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-950 text-black dark:text-white focus:outline-none focus:border-black cursor-pointer transition-colors"
                 >
                   <option value="work">💼 Work</option>
                   <option value="study">📚 Study</option>

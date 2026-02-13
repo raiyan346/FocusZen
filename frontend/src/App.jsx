@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import useAuthStore from './stores/authStore';
+import { ThemeProvider } from './contexts/ThemeContext';
 import LandingPage from './pages/LandingPage';
 import LoginPage from './pages/LoginPage';
 import SignupPage from './pages/SignupPage';
@@ -15,23 +15,8 @@ const ProtectedRoute = ({ children, isAuthenticated }) => {
   return isAuthenticated ? children : <Navigate to="/login" />;
 };
 
-function App() {
-  const [isDark, setIsDark] = useState(localStorage.getItem('theme') === 'dark');
+function AppContent() {
   const { isAuthenticated } = useAuthStore();
-
-  useEffect(() => {
-    if (isDark) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
-  }, [isDark]);
-
-  const toggleDarkMode = () => {
-    setIsDark(!isDark);
-  };
 
   return (
     <BrowserRouter>
@@ -45,7 +30,7 @@ function App() {
           path="/dashboard"
           element={
             <ProtectedRoute isAuthenticated={isAuthenticated}>
-              <DashboardPage isDark={isDark} toggleDarkMode={toggleDarkMode} />
+              <DashboardPage />
             </ProtectedRoute>
           }
         />
@@ -53,7 +38,7 @@ function App() {
           path="/planner"
           element={
             <ProtectedRoute isAuthenticated={isAuthenticated}>
-              <PlannerPage isDark={isDark} toggleDarkMode={toggleDarkMode} />
+              <PlannerPage />
             </ProtectedRoute>
           }
         />
@@ -61,7 +46,7 @@ function App() {
           path="/focus"
           element={
             <ProtectedRoute isAuthenticated={isAuthenticated}>
-              <FocusPage isDark={isDark} toggleDarkMode={toggleDarkMode} />
+              <FocusPage />
             </ProtectedRoute>
           }
         />
@@ -69,7 +54,7 @@ function App() {
           path="/analytics"
           element={
             <ProtectedRoute isAuthenticated={isAuthenticated}>
-              <AnalyticsPage isDark={isDark} toggleDarkMode={toggleDarkMode} />
+              <AnalyticsPage />
             </ProtectedRoute>
           }
         />
@@ -77,7 +62,7 @@ function App() {
           path="/settings"
           element={
             <ProtectedRoute isAuthenticated={isAuthenticated}>
-              <SettingsPage isDark={isDark} toggleDarkMode={toggleDarkMode} />
+              <SettingsPage />
             </ProtectedRoute>
           }
         />
@@ -92,6 +77,14 @@ function App() {
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </BrowserRouter>
+  );
+}
+
+function App() {
+  return (
+    <ThemeProvider>
+      <AppContent />
+    </ThemeProvider>
   );
 }
 

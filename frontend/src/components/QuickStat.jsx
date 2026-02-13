@@ -4,13 +4,13 @@ import { TrendingUp, Clock } from 'lucide-react';
 const QuickStat = ({ icon: Icon, label, value, subtext, color = 'primary', trend }) => {
   const colorMap = {
     primary: {
-      bg: 'bg-primary-100 dark:bg-primary-900/20',
-      icon: 'text-primary-600 dark:text-primary-400',
+      bg: 'bg-gray-200 dark:bg-black/20',
+      icon: 'text-black dark:text-gray-700',
       hover: 'group-hover:scale-110',
     },
     accent: {
       bg: 'bg-accent-100 dark:bg-accent-900/20',
-      icon: 'text-accent-600 dark:text-accent-400',
+      icon: 'text-gray-800 dark:text-gray-600',
       hover: 'group-hover:scale-110',
     },
     red: {
@@ -56,7 +56,7 @@ const QuickStat = ({ icon: Icon, label, value, subtext, color = 'primary', trend
           key={value}
           initial={{ scale: 1.2, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          className="text-3xl font-bold text-gray-900 dark:text-white mb-3"
+          className="text-3xl font-bold text-black dark:text-white mb-3"
         >
           {value}
         </motion.p>

@@ -66,7 +66,7 @@ const SettingsPage = ({ isDark, toggleDarkMode }) => {
           animate={{ opacity: 1, y: 0 }}
           className="mb-8"
         >
-          <h1 className="text-4xl font-bold text-gray-900 dark:text-white">
+          <h1 className="text-4xl font-bold text-black dark:text-white">
             Settings ⚙️
           </h1>
           <p className="text-gray-600 dark:text-gray-400 mt-2">
@@ -89,8 +89,8 @@ const SettingsPage = ({ isDark, toggleDarkMode }) => {
         {/* Profile Settings */}
         <Card className="mb-8">
           <div className="flex items-center gap-3 mb-6">
-            <User size={24} className="text-primary-600" />
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+            <User size={24} className="text-black" />
+            <h2 className="text-2xl font-bold text-black dark:text-white">
               Profile Settings
             </h2>
           </div>
@@ -127,15 +127,15 @@ const SettingsPage = ({ isDark, toggleDarkMode }) => {
         {/* Theme Settings */}
         <Card className="mb-8">
           <div className="flex items-center gap-3 mb-6">
-            <Sliders size={24} className="text-accent-600" />
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+            <Sliders size={24} className="text-gray-800" />
+            <h2 className="text-2xl font-bold text-black dark:text-white">
               Appearance
             </h2>
           </div>
 
-          <div className="flex items-center justify-between p-4 bg-gray-100 dark:bg-gray-800 rounded-lg">
+          <div className="flex items-center justify-between p-4 bg-gray-100 dark:bg-gray-950 rounded-lg">
             <div>
-              <p className="font-semibold text-gray-900 dark:text-white">Dark Mode</p>
+              <p className="font-semibold text-black dark:text-white">Dark Mode</p>
               <p className="text-sm text-gray-600 dark:text-gray-400">
                 Toggle dark mode for comfortable viewing
               </p>
@@ -143,7 +143,7 @@ const SettingsPage = ({ isDark, toggleDarkMode }) => {
             <button
               onClick={toggleDarkMode}
               className={`relative inline-flex h-8 w-14 items-center rounded-full transition-colors ${
-                isDark ? 'bg-primary-600' : 'bg-gray-300'
+                isDark ? 'bg-black' : 'bg-gray-300'
               }`}
             >
               <span
@@ -159,16 +159,16 @@ const SettingsPage = ({ isDark, toggleDarkMode }) => {
         <Card className="mb-8">
           <div className="flex items-center gap-3 mb-6">
             <Bell size={24} className="text-green-600" />
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+            <h2 className="text-2xl font-bold text-black dark:text-white">
               Notifications
             </h2>
           </div>
 
           <div className="space-y-4 mb-6">
             {/* Email Notifications */}
-            <div className="flex items-center justify-between p-4 bg-gray-100 dark:bg-gray-800 rounded-lg">
+            <div className="flex items-center justify-between p-4 bg-gray-100 dark:bg-gray-950 rounded-lg">
               <div>
-                <p className="font-semibold text-gray-900 dark:text-white">
+                <p className="font-semibold text-black dark:text-white">
                   Email Notifications
                 </p>
                 <p className="text-sm text-gray-600 dark:text-gray-400">
@@ -178,7 +178,7 @@ const SettingsPage = ({ isDark, toggleDarkMode }) => {
               <button
                 onClick={() => toggleNotification('email')}
                 className={`relative inline-flex h-8 w-14 items-center rounded-full transition-colors ${
-                  notifications.email ? 'bg-primary-600' : 'bg-gray-300'
+                  notifications.email ? 'bg-black' : 'bg-gray-300'
                 }`}
               >
                 <span
@@ -190,9 +190,9 @@ const SettingsPage = ({ isDark, toggleDarkMode }) => {
             </div>
 
             {/* Push Notifications */}
-            <div className="flex items-center justify-between p-4 bg-gray-100 dark:bg-gray-800 rounded-lg">
+            <div className="flex items-center justify-between p-4 bg-gray-100 dark:bg-gray-950 rounded-lg">
               <div>
-                <p className="font-semibold text-gray-900 dark:text-white">
+                <p className="font-semibold text-black dark:text-white">
                   Push Notifications
                 </p>
                 <p className="text-sm text-gray-600 dark:text-gray-400">
@@ -202,7 +202,7 @@ const SettingsPage = ({ isDark, toggleDarkMode }) => {
               <button
                 onClick={() => toggleNotification('push')}
                 className={`relative inline-flex h-8 w-14 items-center rounded-full transition-colors ${
-                  notifications.push ? 'bg-primary-600' : 'bg-gray-300'
+                  notifications.push ? 'bg-black' : 'bg-gray-300'
                 }`}
               >
                 <span
@@ -228,7 +228,7 @@ const SettingsPage = ({ isDark, toggleDarkMode }) => {
 
         {/* About Section */}
         <Card>
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+          <h2 className="text-2xl font-bold text-black dark:text-white mb-4">
             About FocusZen
           </h2>
           <div className="space-y-4 text-gray-600 dark:text-gray-400">

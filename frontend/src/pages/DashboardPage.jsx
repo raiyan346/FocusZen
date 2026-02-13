@@ -84,7 +84,7 @@ const DashboardPage = ({ isDark, toggleDarkMode }) => {
       <Layout isDark={isDark} toggleDarkMode={toggleDarkMode}>
         <div className="p-6 h-full flex items-center justify-center">
           <motion.div animate={{ rotate: 360 }} transition={{ duration: 2, repeat: Infinity }}>
-            <div className="w-12 h-12 border-4 border-gray-200 dark:border-gray-700 border-t-primary-500 rounded-full" />
+            <div className="w-12 h-12 border-4 border-gray-200 dark:border-gray-700 border-t-black rounded-full" />
           </motion.div>
         </div>
       </Layout>
@@ -109,7 +109,7 @@ const DashboardPage = ({ isDark, toggleDarkMode }) => {
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-6">
             <div className="flex-1">
               <motion.h1
-                className="text-5xl md:text-6xl font-black bg-gradient-to-r from-primary-500 via-accent-500 to-rose-500 bg-clip-text text-transparent mb-3 leading-tight"
+                className="text-5xl md:text-6xl font-black bg-gradient-to-r from-black via-gray-700 to-rose-500 bg-clip-text text-transparent mb-3 leading-tight"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.1 }}
@@ -131,9 +131,9 @@ const DashboardPage = ({ isDark, toggleDarkMode }) => {
               transition={{ type: 'spring', delay: 0.3, stiffness: 100 }}
               className="w-full md:w-auto"
             >
-              <div className="text-center glass-enhanced rounded-3xl p-8 border-white/30 dark:border-white/20 bg-gradient-to-br from-primary-500/20 to-accent-500/20">
+              <div className="text-center glass-enhanced rounded-3xl p-8 border-white/30 dark:border-white/20 bg-gradient-to-br from-black/20 to-gray-700/20">
                 <p className="text-sm font-bold text-gray-600 dark:text-gray-300 mb-2 uppercase tracking-widest">Level</p>
-                <p className="text-5xl font-black bg-gradient-to-r from-primary-400 to-accent-400 bg-clip-text text-transparent animate-pulse">
+                <p className="text-5xl font-black bg-gradient-to-r from-gray-700 to-gray-600 bg-clip-text text-transparent animate-pulse">
                   {user?.level || 1}
                 </p>
                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">Next Level: {xpForNextLevel} XP</p>
@@ -149,7 +149,7 @@ const DashboardPage = ({ isDark, toggleDarkMode }) => {
             className="glass-enhanced rounded-2xl p-6 border-white/30 dark:border-white/20 hover:shadow-glow-primary transition-all"
           >
             <div className="flex items-center justify-between mb-3">
-              <p className="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider">Level Progress</p>
+              <p className="text-sm font-bold text-black dark:text-white uppercase tracking-wider">Level Progress</p>
               <motion.p
                 className="text-sm font-bold gradient-text"
                 initial={{ opacity: 0 }}
@@ -161,7 +161,7 @@ const DashboardPage = ({ isDark, toggleDarkMode }) => {
             </div>
             <div className="w-full h-3 bg-gray-200/30 dark:bg-gray-700/30 rounded-full overflow-hidden border border-white/10 dark:border-white/5">
               <motion.div
-                className="h-full bg-gradient-to-r from-primary-500 via-accent-500 to-primary-600 rounded-full shadow-glow-primary"
+                className="h-full bg-gradient-to-r from-black via-gray-700 to-black rounded-full shadow-glow-primary"
                 initial={{ width: 0 }}
                 animate={{ width: `${Math.min(levelProgress, 100)}%` }}
                 transition={{ duration: 1.5, ease: 'easeOut' }}
@@ -263,7 +263,7 @@ const DashboardPage = ({ isDark, toggleDarkMode }) => {
           <div className="lg:col-span-2">
             <Card className="h-full">
               <div className="flex items-center justify-between mb-6">
-                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Today's Tasks</h2>
+                <h2 className="text-2xl font-bold text-black dark:text-white">Today's Tasks</h2>
                 <Link to="/planner">
                   <Button variant="outline" size="sm">View All</Button>
                 </Link>
@@ -306,7 +306,7 @@ const DashboardPage = ({ isDark, toggleDarkMode }) => {
                           {task.title}
                         </p>
                         <div className="flex gap-2 mt-1">
-                          <span className="px-2 py-0.5 rounded text-xs bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300">
+                          <span className="px-2 py-0.5 rounded text-xs bg-gray-200 dark:bg-black/30 text-black dark:text-gray-600">
                             {task.category}
                           </span>
                         </div>
@@ -321,14 +321,14 @@ const DashboardPage = ({ isDark, toggleDarkMode }) => {
           {/* Focus Time Ring */}
           <Card>
             <div className="h-full flex flex-col items-center justify-center">
-              <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-6">Focus Time Today</h3>
+              <h3 className="text-lg font-bold text-black dark:text-white mb-6">Focus Time Today</h3>
               <ProgressRing
                 progress={Math.min((todayStats?.totalMinutes || 0) / 150 * 100, 100)}
                 size={140}
                 color="primary"
               >
                 <div className="text-center">
-                  <p className="text-3xl font-bold text-gray-900 dark:text-white">
+                  <p className="text-3xl font-bold text-black dark:text-white">
                     {todayStats?.totalMinutes || 0}
                   </p>
                   <p className="text-sm text-gray-600 dark:text-gray-400">minutes</p>
@@ -381,7 +381,7 @@ const DashboardPage = ({ isDark, toggleDarkMode }) => {
           className="relative overflow-hidden rounded-3xl p-12 text-white text-center"
         >
           {/* Animated Gradient Background */}
-          <div className="absolute inset-0 bg-gradient-to-r from-primary-500 via-accent-500 via-rose-500 to-primary-600 animate-gradient-shift" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black via-gray-700 via-rose-500 to-black animate-gradient-shift" />
 
           {/* Animated Blur Circles */}
           <motion.div
@@ -421,7 +421,7 @@ const DashboardPage = ({ isDark, toggleDarkMode }) => {
                 <Button
                   variant="primary"
                   size="lg"
-                  className="bg-white text-primary-600 hover:from-gray-100 hover:to-gray-100 shadow-xl font-bold uppercase tracking-wider"
+                  className="bg-white text-black hover:from-gray-100 hover:to-gray-100 shadow-xl font-bold uppercase tracking-wider"
                 >
                   ⚡ Start Focus Session →
                 </Button>

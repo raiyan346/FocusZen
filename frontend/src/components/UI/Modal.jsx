@@ -17,21 +17,22 @@ const Modal = ({ isOpen, onClose, title, children, size = 'md' }) => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/50 z-40"
+            className="fixed inset-0 bg-primary-900/80 backdrop-blur-sm z-40"
           />
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            className={`fixed top-1/4 left-1/2 -translate-x-1/2 -translate-y-0 z-50 max-w-md w-full mx-2 max-h-[80vh] overflow-y-auto`}
+            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 20 }}
+            transition={{ duration: 0.2 }}
+            className={`fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 ${sizes[size]} w-full mx-2 max-h-[80vh] overflow-y-auto`}
           >
-            <div className="glass rounded-2xl p-4 sm:p-5 shadow-2xl">
+            <div className="glass-premium rounded-lg p-6 shadow-xl">
               {title && (
-                <div className="flex justify-between items-center mb-3">
-                  <h2 className="text-lg font-bold text-gray-900 dark:text-white">{title}</h2>
+                <div className="flex justify-between items-center mb-4">
+                  <h2 className="text-xl font-semibold text-neutral-white">{title}</h2>
                   <button
                     onClick={onClose}
-                    className="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 text-xl flex items-center justify-center w-6 h-6 flex-shrink-0"
+                    className="text-neutral-gray hover:text-neutral-white text-2xl flex items-center justify-center w-8 h-8 hover:bg-primary-800/50 rounded-lg transition-all duration-200"
                   >
                     ✕
                   </button>
